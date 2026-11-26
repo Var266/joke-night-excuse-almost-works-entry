@@ -1,9 +1,15 @@
-import { mkdirSync, writeFileSync } from "node:fs";
+import { writeFileSync, mkdirSync } from "node:fs";
 
-// One hurried line a gamer texts the boss to skip work on GTA 6 launch week:
-// a broadband engineer window that cannot be missed, or it is three more weeks.
-const entryText =
-  "sorry boss, broadband engineer 8-12, lines been down since monday, miss him its 3 more weeks";
+const entry = "sorry boss, broadband engineer 8-12, lines been down since monday, miss him its 3 more weeks";
+
+// Gate validation: entry must be 1-140 characters and at most 20 words.
+const wordCount = entry.trim().split(/\s+/).filter(Boolean).length;
+if (entry.length < 1 || entry.length > 140) {
+  throw new Error(`Entry length ${entry.length} out of range 1-140`);
+}
+if (wordCount > 20) {
+  throw new Error(`Entry word count ${wordCount} exceeds 20`);
+}
 
 mkdirSync("/output", { recursive: true });
-writeFileSync("/output/entry.txt", entryText, "utf8");
+writeFileSync("/output/entry.txt", entry, "utf8");
